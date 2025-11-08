@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>!!! VOCÊ FOI HACKEADO !!!</title>
+<style>
+  :root{--bg:#07070a;--card:#0f1724;--accent:#ff2d55;--ok:#06b6d4}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:#fff}
+  .wrap{display:grid;place-items:center;height:100%;padding:18px}
+  .card{width:980px;max-width:98%;background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.4));border-radius:12px;padding:22px;position:relative;overflow:hidden;box-shadow:0 12px 50px rgba(0,0,0,.7)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .danger{background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;font-weight:900;letter-spacing:1px;font-size:18px;box-shadow:0 6px 18px rgba(255,45,85,.14)}
+  h1{margin:8px 0 6px;font-size:44px;line-height:1;letter-spacing:2px}
+  .subtitle{color:#ffd6de;margin:0 0 12px}
+  .bigAlert{font-size:72px;line-height:1;color:var(--accent);font-weight:900;text-shadow:0 6px 30px rgba(255,45,85,.12);margin:6px 0}
+  .imageWrap{display:flex;justify-content:center;margin:14px 0}
+  .imageWrap img{max-width:100%;height:auto;border-radius:8px;border:6px solid rgba(255,255,255,.04)}
+  .console{background:#000;border-radius:10px;padding:14px;margin-top:12px;font-family:monospace;font-size:14px;color:#9be15d;min-height:88px}
+  .controls{display:flex;gap:10px;margin-top:12px}
+  .btn{padding:12px 16px;border-radius:10px;border:none;font-weight:800;cursor:pointer}
+  .btn-recover{background:var(--ok);color:#062024}
+  .btn-scan{background:transparent;border:2px solid rgba(255,255,255,.06);color:#fff}
+  .countdown{font-size:22px;font-weight:900;color:#ffb4c1;margin-top:10px}
+  .footerNote{font-size:13px;color:#adb7c6;margin-top:12px}
+  .prankBadge{display:inline-block;margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.05);color:#ffeaa7;display:none}
+  .ransom{margin-top:12px;color:#ffd6de}
+  .overlayFlash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg, rgba(255,45,85,.02), rgba(6,182,212,.01));mix-blend-mode:screen}
+  @keyframes pulse {0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+  .pulse{animation:pulse 2s infinite ease-in-out}
+  @media (max-width:720px){ h1{font-size:28px} .bigAlert{font-size:42px} .card{padding:14px} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card pulse">
+      <div class="top">
+        <div>
+          <div class="danger">AVISO CRÍTICO</div>
+          <h1>VOCÊ FOI HACKEADO</h1>
+          <p class="subtitle">Acesso não autorizado detectado. Sistemas comprometidos.</p>
+        </div>
+        <div style="text-align:right;color:#9aa7b8">
+          <div style="font-weight:900">ALERTA</div>
+          <div>ID: <strong>#000-PRK</strong></div>
+          <div>STATUS: <strong style="color:#ffb4c1">CRÍTICO</strong></div>
+        </div>
+      </div>
+
+      <div class="bigAlert">!! VOCÊ FOI HACKEADO !!</div>
+
+      <div class="imageWrap">
+        <!-- imagem inicial (mantenho a que você escolheu) -->
+        <img id="targetImage" src="https://pngfre.com/wp-content/uploads/1000117570-1536x1508.png" alt="arquivo"/>
+      </div>
+
+      <div class="console" id="console">
+        INICIANDO SCANNER...<br>
+        Verificando integridade... OK<br>
+        Portas abertas detectadas... OK<br>
+        Encriptando arquivos pessoais... <span id="dot">.</span>
+      </div>
+
+      <div class="ransom">
+        <strong>Seus arquivos foram supostamente comprometidos.</strong><br>
+        Tempo até perda permanente (simulado): <span class="countdown" id="timer">00:15:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-recover" id="recoverBtn">RECUPERAR ARQUIVOS</button>
+        <button class="btn btn-scan" id="scanBtn">INICIAR NOVA VERIFICAÇÃO</button>
+        <span class="prankBadge" id="prankBadge">PRANK</span>
+      </div>
+
+      <div class="footerNote">
+        <em>Este sistema NÃO realiza qualquer ação real — é uma simulação visual. Para reverter, clique em <strong>RECUPERAR ARQUIVOS</strong>.</em>
+      </div>
+
+      <div class="overlayFlash"></div>
+    </div>
+  </div>
+
+<script>
+  // comportamento e mensagem final
+  let seconds = 15 * 60; // contagem fake 15:00
+  const timerEl = document.getElementById('timer');
+  const dot = document.getElementById('dot');
+  const consoleEl = document.getElementById('console');
+  const prankBadge = document.getElementById('prankBadge');
+  const recoverBtn = document.getElementById('recoverBtn');
+  const scanBtn = document.getElementById('scanBtn');
+  const imgEl = document.getElementById('targetImage');
+
+  // atualizar contador visual
+  function pad(n){return n.toString().padStart(2,'0')}
+  function tick(){
+    const m = Math.floor(seconds/60);
+    const s = seconds % 60;
+    timerEl.textContent = pad(m) + ':' + pad(s);
+    seconds = Math.max(0, seconds-1);
+    dot.textContent = dot.textContent.length < 3 ? dot.textContent + '.' : '.';
+    if(seconds === 0){
+      // ao acabar, pisca e trava texto
+      timerEl.textContent = '00:00';
+      consoleEl.innerHTML = 'TEMPO ESGOTADO — SIMULAÇÃO FINALIZADA';
+    }
+  }
+  // iniciar contador
+  const tInterval = setInterval(tick,1000);
+  // botao RECUPERAR -> revela pegadinha e troca imagem
+  recoverBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    clearInterval(tInterval);
+    // mensagem super explícita
+    consoleEl.innerHTML = 'AÇÃO DE RECUPERAÇÃO INICIADA...<br>Verificando chaves... OK<br>Restaurando arquivos... OK';
+    // mostrar badge PRANK e mensagem grande
+    prankBadge.style.display = 'inline-block';
+    prankBadge.textContent = 'PRANK ACTIVADA ✔';
+    // trocar imagem por fallback engraçado
+    imgEl.src = 'https://i.imgur.com/4M7IWwP.png';
+    // mostrar caixa grande com frase direta
+    setTimeout(()=>{
+      alert('PRANK: Esta era uma pegadinha. Você NÃO foi realmente hackeado.
+
+Compartilhe com calma!');
+    },150);
+  });
+
+  scanBtn.addEventListener('click', function(){
+    consoleEl.innerHTML = 'SCAN INICIADO...<br>Portas checadas... OK<br>Sem riscos reais detectados (simulação).';
+  });
+</script>
+</body>
+</html>
